@@ -1,0 +1,135 @@
+<div style="font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px;">
+    <h1 style="border-bottom: 2px solid #ccc; padding-bottom: 10px; margin-bottom: 20px; color: #333;">Core Concepts</h1>
+
+    <p style="margin-bottom: 30px; line-height: 1.6;">
+        SMS Forge is a highly specialized application that interacts directly with your device's hardware, bypassing standard Android communication layers. This section explains the key technical terms and concepts you need to understand to unlock the full potential of its advanced features.
+    </p><br>
+
+    <h2 style="color: #0056b3; margin-top: 20px;">Fundamental Application Concepts</h2>
+
+    <h3 style="color: #555;">SMS Forge</h3>
+    <p>
+        The application itself! SMS Forge acts as a low-level bridge between you and your phone's modem. Think of it as a specialized translator: you provide the intent (the message and its options), and SMS Forge translates that intent into the exact, raw **PDU** commands that the modem understands, bypassing Android's built-in SMS services entirely. We aim for technical excellence, with a slight touch of mischief.
+    </p>
+
+    <h3 style="color: #555;">PDU (Protocol Data Unit)</h3>
+    <p>
+        The PDU is the raw, structured, hexadecimal packet that represents an SMS message. When you type a message in a standard app, the system converts it into a PDU before transmission. SMS Forge allows you to directly construct and modify the PDU parameters, giving you fine-grained control over features like validity period, message class, and flags that are normally hidden from the user.
+    </p>
+
+    <h3 style="color: #555;">Modem / Baseband</h3>
+    <p>
+        The modem is the dedicated hardware and firmware component inside your phone responsible for all cellular communication (calls, 2G/3G/4G/5G data, and SMS). It operates independently from the main Android OS. **Baseband** refers to the firmware running on the modem. SMS Forge communicates directly with this.
+    </p>
+
+    <h3 style="color: #555;">Device (<code style="background-color: #eee; padding: 2px 4px; border-radius: 3px;">/dev/*</code>)</h3>
+    <p>
+        In Linux/Android systems, hardware devices communicate through special files in the <code style="background-color: #eee; padding: 2px 4px; border-radius: 3px;">/dev/</code> directory. For the modem, this usually means files like <code style="background-color: #eee; padding: 2px 4px; border-radius: 3px;">/dev/smd*</code> (Snapdragon devices) or <code style="background-color: #eee; padding: 2px 4px; border-radius: 3px;">/dev/at*</code> or <code style="background-color: #eee; padding: 2px 4px; border-radius: 3px;">/dev/radio/at*</code> (MediaTek devices). SMS Forge requires **Root** access to read and write AT commands to these specific device files.
+    </p><br>
+
+    <h2 style="color: #0056b3; margin-top: 30px;">Message Flags and Types</h2>
+
+    <h3 style="color: #555;">SMS Class (Class 0 to 3)</h3>
+    <p>
+        This parameter, set within the PDU, dictates how the receiving device should handle the message:
+        <ul>
+            <li><strong>Class 0 (Flash SMS):</strong> The message appears immediately on the recipient's screen and is typically not stored locally and don't show the sender. Some devices can store it.</li>
+            <li><strong>Class 1 (ME - Mobile Equipment):</strong> Standard SMS. Stored by default in the phone's internal memory.</li>
+            <li><strong>Class 2 (SIM):</strong> Stored on the SIM card.</li>
+            <li><strong>Class 3 (TE - Terminal Equipment):</strong> The terminal equipment (e.g., the devices himself) should handle the message.</li>
+        </ul>
+    </p>
+
+    <h3 style="color: #555;">Replacement Messages (Replace)</h3>
+    <p>
+        Allows a sender to specify a **Type** (an index from 1 to 7) in the message header. If the recipient has a previously received message with the exact same Replace Type, the new message will overwrite (replace) the old one in their inbox. This is commonly used for updating status messages.
+    </p>
+
+    <h3 style="color: #555;">MWI Messages (Message Waiting Indicator)</h3>
+    <p>
+        These specialized messages are used to set or clear indicators for Voice Mail, Fax, E-Mail, or other waiting services. SMS Forge supports setting these through two methods: <strong>DCS</strong> (Data Coding Scheme) or <strong>UDH</strong> (User Data Header).
+        <ul>
+            <li>MWI messages can be configured to be <strong>Shown</strong> (displaying a brief text/notification) or completely <strong>Invisible</strong> (Silent MWI), simply triggering the waiting indicator without a visible text message.</li>
+        </ul>
+    </p>
+
+    <h3 style="color: #555;">DCS (Data Coding Scheme)</h3>
+    <p>
+        A PDU field that dictates how the User Data (the text) is compressed or formatted. It can also be used to indicate the presence of an MWI flag. Using DCS for MWI is generally a simpler method but offers less control than UDH.
+    </p>
+
+    <h3 style="color: #555;">UDH (User Data Header)</h3>
+    <p>
+        An optional segment placed at the beginning of the message text. The UDH contains special instructions or information about the message content, such as message concatenation, ports, or, in this case, the **detailed MWI information**. Using UDH for MWI gives more granular control over the indicator status.
+    </p><br>
+
+
+<h2 style="color: #0056b3; margin-top: 30px;">Advanced PDU Settings (Settings Tab)</h2>
+
+    <h3 style="color: #555;">Silent SMS</h3>
+    <p>
+        A broad term for any SMS that the recipient doesn't receive as a standard notification in their message inbox. This usually refers to:
+        <ul>
+            <li><strong>SMS PING:</strong> A specific type of SMS (often a Type 0 with special flags) designed to elicit a delivery report (TP-SRR) without notifying the user, used for network presence checking.</li>
+            <li><strong>Invisible MWI Messages:</strong> MWI messages configured not to display any text.</li>
+        </ul>
+        In essence, any message configured via SMS Forge to not notify the user or appear in the inbox falls under this category.
+    </p>
+
+    <h3 style="color: #555;">Auto-Deleted (Ephemeral) Messages</h3>
+    <p>
+        This flag, when set in the PDU, instructs the receiving device or network (if supported) to automatically delete the message from the recipient's device memory shortly after it is read or displayed. This is the **Ephemeral** flag in the Advanced settings.
+    </p>
+    
+    <h3 style="color: #555;">Reply Path Flag (TP-RP)</h3>
+<p>
+        This is a single bit (flag) set in the PDU that serves two primary purposes: 
+        <ol>
+            <li>It informs the Message Centre that the sender has included a **Reply Address** field in the PDU, allowing for an alternate destination number for the reply.</li>
+            <li>Even without the Reply Address field being explicitly inserted, setting this flag is also used to indicate that the Message Centre should utilize the **same SMSC** that sent the original message to route the eventual response.</li>
+        </ol>
+        This flag must be enabled in the Advanced tab if you wish to use a custom Reply Address configured in the Settings menu.
+    </p><br><br>
+
+    <h2 style="color: #0056b3; margin-top: 30px;">Advanced PDU Settings (Settings Tab)</h2>
+
+    <h3 style="color: #555;">Service Centre Address (SMSC)</h3>
+    <p>
+        The phone number of the Message Centre responsible for routing your SMS. This is usually managed by the carrier, but SMS Forge allows you to specify a different one.
+    </p>
+
+    <h3 style="color: #555;">Time of Validity (TP-VP)</h3>
+    <p>
+        Defines how long the Message Centre should attempt to deliver the SMS before giving up. SMS Forge supports three modes:
+        <ul>
+            <li><strong>Relative Mode:</strong> A numerical value (0-255) where each range corresponds to a specific duration (e.g., increments of 5 min, 30 min, days, or weeks).</li>
+            <li><strong>Absolute Mode:</strong> Allows you to specify the exact date and time (year, month, day, hour, minute, second) up to which the message is valid. Time Zone is specified as a value between -48 and +48 (each step is 15 minutes).</li>
+            <li><strong>Enhanced Mode:</strong> Provides more flexibility, including relative modes in seconds or hours, or the "Single Shot" option where the SMSC attempts delivery only once.</li>
+        </ul>
+    </p>
+
+    <h3 style="color: #555;">Reply Address</h3>
+    <p>
+        A field in the PDU that specifies an alternative phone number that the recipient should use to reply. This requires the **Reply Path (TP-RP)** flag to be enabled in the Advanced tab.
+    </p>
+
+    <h3 style="color: #555;">Protocol Identifier (TP-PID)</h3>
+    <p>
+        A parameter that indicates the protocol used by the message (e.g., for specialized services like Telex, Fax, ERMES, or Paging/Beeper services). Modifying this is essential when communicating with non-GSM mobile devices.
+    </p>
+
+    <h3 style="color: #555;">Message Reference (TP-MR)</h3>
+    <p>
+        A number (usually calculated randomly or sequentially by the terminal) that uniquely identifies the sent SMS. This is crucial for matching the original message with its corresponding Status Report (if requested via TP-SRR).
+    </p>
+
+    <h3 style="color: #555;">Status Report Request (TP-SRR)</h3>
+    <p>
+        A flag that, when set, requests the receiving terminal (and/or the network) to send back a **Status Report** (Delivery Confirmation) once the SMS has been successfully delivered.
+    </p>
+
+    <h3 style="color: #555;">Reject Duplicates (TP-RD)</h3>
+    <p>
+        A flag that, when set, instructs the Message Centre to reject the current message if it receives another message with the **same TP-MR** from the same sender within a short time frame. This prevents accidental duplicate deliveries.
+    </p>
+</div>
