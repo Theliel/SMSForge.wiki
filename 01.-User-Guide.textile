@@ -1,0 +1,134 @@
+<body>
+<header>
+<h1>User Guide</h1>
+<p>This guide details the step-by-step process of setting up and utilizing the <strong>SMS Forge</strong> application.</p>
+</header><br>
+<h2>1. Initial Setup and Root Access</h2>
+<p>Upon the first launch, the application will immediately request Superuser (Root) permissions. <strong>Grant Root:</strong> You <strong>must</strong> grant this permission via your chosen Root management tool (e.g., Magisk or SuperSU).</p><br>
+
+<h2>2. Selecting and Verifying the Modem Device (Home Tab)</h2>
+<p>The most crucial step is identifying the correct communication path to your device's cellular modem.</p>
+<h3>2.1 Accessing Modem Options</h3>
+<ol>
+<li>Navigate to the <strong>Basic Options</strong> (second tab).</li>
+<li>Locate the <strong>Modem Selection</strong> section. The application automatically lists known and potential modem device paths.</li>
+</ol>
+<p><strong>Common Paths:</strong> These paths often depend on the device's System on Chip (SoC):</p>
+<ul>
+<li><strong>Snapdragon:</strong> Tends to use paths like <code>/dev/smd*</code></li>
+<li><strong>Mediatek:</strong> Often uses paths like <code>/dev/at*</code> or <code>/dev/radio/at*</code></li>
+</ul>
+
+        <h3>2.2 Verification Process</h3>
+        <p>Since devices vary widely, you need to verify which path is active and compatible.</p>
+        <ol>
+            <li><strong>Select a Device:</strong> Choose one of the listed devices from the dropdown or input field.</li>
+            <li><strong>Click "Verify" / "Check":</strong> Tap the verification button.</li>
+        </ol>
+        <p>
+            <strong>Successful Verification:</strong> If the <strong>SMS Forge</strong> successfully communicates with the device using initial AT Commands, the device will be flagged as <strong>compatible</strong> in the list, and related information (if available) will be displayed. The App will remember this successfully verified device for future sessions. You can verify multiple devices. All successful paths will be saved.
+        </p>
+
+        <h3>2.3 Troubleshooting Modem Detection</h3>
+        <p>If verification fails for all listed paths, it <strong>does not mean your device is incompatible</strong>, but that the App doesn't recognize the specific path your manufacturer uses.</p>
+        <p><strong>Action Required:</strong> If you cannot verify any device, please follow the steps in the <strong><a href="https://github.com/Theliel/SMSForge/wiki/05.-Support-&-Troubleshooting">Support & Troubleshooting</a></strong> section:</p>
+        <ol>
+            <li>Go to <strong>Settings</strong>.</li>
+            <li>Enable <strong>Debugging/Logging</strong>.</li>
+            <li>Attempt the verification again.</li>
+            <li>Use the <strong>Send Report</strong> button located in the <strong>Settings Menu</strong> to automatically attach and email the generated log report to the developers for analysis. Your log help me identify new modem paths and others issues for future updates.</li>
+        </ol><br>
+
+
+
+        <h2>3. Basic Message Sending (All Users)</h2>
+        <p>The basic functions are mandatory for any successful SMS Forge transmission.</p>
+
+        <p style="border: 1px solid #ffcc00; padding: 10px; background-color: #fffacd;">
+            <strong>⚠️ IMPORTANT: Pre-Purchase Compatibility Check</strong><br>
+            <strong>Before purchasing the Full Version, you must ensure your device is fully compatible.</strong><br>
+            <strong>Proof of Compatibility:</strong> Your device is considered fully compatible only if you have successfully selected and verified a modem (Section 2) <strong>AND</strong> successfully sent a basic, standard SMS through the application. If you cannot send a basic SMS, the full version will not work, you should see in <a href="https://github.com/Theliel/SMSForge/wiki/05.-Support-&-Troubleshooting">Support & Troubleshooting</a> section instead for support.
+        </p>
+
+        <h3>3.1 Required Inputs</h3>
+        <p>The application requires two mandatory elements for sending any message:</p>
+        <ol>
+            <li><strong>Verified Modem:</strong> A modem device that has been successfully checked via the "Verify" button.</li>
+            <li><strong>Destination:</strong> Enter the recipient's phone number. The App supports both:
+                <ul>
+                    <li>International format (e.g., <code>+34...</code>, <code>+1...</code>).</li>
+                    <li>Local format (without country prefix).</li>
+                    <li><strong>Contact Selection:</strong> You can also select the number directly from your device's contact list (Address Book).</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h3>3.2 Sending the Message</h3>
+        <ol>
+            <li><strong>Message Body:</strong> Type your text in the main input area.</li>
+            <li><strong>Send:</strong> Tap the <strong>Send</strong> button. (Note: In Limited Mode, this sends a standard SMS).</li>
+        </ol><br>
+
+
+        <h2>4. Basic and Advanced PDU Configuration (Full Version Only)</h2>
+        <p>Once unlocked via In-App Purchase, the full range of controls becomes active across the <strong>Basic</strong> and <strong>Advanced</strong> tabs. The remaining features and settings are optional and subject to the user's requirements.</p>
+
+        <h3>Basic Tab Controls</h3>
+        <ul>
+            <li><strong>Message Class:</strong> Use the spinner to select the message class (e.g., <strong>Class 0</strong> for Flash SMS, <strong>Class 1-4</strong> for standard types), or select <strong>Substitution SMS</strong>.</li>
+            <li><strong>MWI (Message Waiting Indicator):</strong> Select whether to send an MWI message (used to light up the message notification icon), choosing between <strong>DCS</strong> (Data Coding Scheme) or <strong>UDH</strong> (User Data Header) methods.</li>
+        </ul>
+
+        <h3>Advanced Tab Controls (Flags)</h3>
+        <ul>
+            <li><strong>Silent Flag:</strong> When enabled, the SMS will be silent (depending on the recipient's device interpretation).</li>
+            <li><strong>Ephemeral Flag:</strong> Designates the message as ephemeral (time-sensitive/temporary/autodeleted).</li>
+            <li><strong>Reply Path:</strong> Allows the recipient to use the same Service Center Address when replying.</li>
+        </ul>
+
+        <h3>PDU Settings (Unlocked in the Settings Menu)</h3>
+        <p>Access these global settings via the <strong>Settings Button</strong> (top right corner):</p>
+        <ul>
+            <li><strong>Service Center Address (SCA):</strong> Define the SMSC number.</li>
+            <li><strong>Validity Period (VP):</strong> Set the message expiry time (Absolute, Relative, or Enhanced formats).</li>
+            <li><strong>Reply Path (TP-RP):</strong> Configures the Reply Path requirement.</li>
+            <li><strong>Protocol Identifier (TP-PID):</strong> Set the specific protocol for the message.</li>
+            <li><strong>Message Reference (TP-MR):</strong> Define a unique reference number for the message.</li>
+            <li><strong>Status Report Request (TP-SRR):</strong> Request a delivery confirmation report.</li>
+            <li><strong>Duplicate Message (TP-RD):</strong> Flag to indicate a duplicate message.</li>
+        </ul>
+        <p>For detailed definitions of all these terms, please consult the <strong><a href="https://github.com/Theliel/SMSForge/wiki/02.-Core-Concepts">Core Concepts</a></strong>.</p><br>
+
+
+        <h2>5. Settings Menu</h2>
+        <p>The Settings menu is divided into two main areas:</p>
+        <ol>
+            <li><strong>PDU Settings:</strong> (Described above, full version only).</li>
+            <li><strong>Application Settings:</strong>
+                <ul>
+                    <li><strong>Language Selection:</strong> Choose the preferred language for the interface.</li>
+                    <li><strong>Color Scheme:</strong> Select a dark or light theme.</li>
+                    <li><strong>Debugging:</strong> Enable or disable logging. If enabled, the <strong>Send Report</strong> button will appear, allowing you to automatically attach and email the log files for developer analysis.</li>
+                    <li><strong>Reset Application:</strong> Wipe all saved settings and return the application to its default state.</li>
+                </ul>
+            </li>
+        </ol><br>
+
+
+
+        <h2>6. Unlock Features</h2>
+        <p>The <strong>Unlock Button</strong> (left side, bottom bar) initiates the In-App Purchase process to upgrade to the Full Version and activate all PDU controls.</p><br>
+
+        <h2>7. Future Development and Features</h2>
+        <p>I'm constantly evaluating user feedback and technical capabilities to enhance SMS Forge. Future updates will focus on specialized and highly advanced functionalities, including, but not limited to:
+</p>
+        <ul>
+            <li><strong>RAW PDU Input:</strong> Allowing users to construct and send messages using completely raw, custom PDU strings for maximum control.</li>
+            <li><strong>WAP Push SMS:</strong> Functionality to send WAP Push messages.</li>
+            <li><strong>Additional Advanced Features:</strong> Ongoing assessment for other specialized tools and protocol flags to be added in subsequent releases.</li>
+        </ul>
+
+<p>Of course, any suggestion will be heard, and if it is feasible and in line with SMS Forge's philosophy, it will be considered.</p>
+
+</body>
+</html>
