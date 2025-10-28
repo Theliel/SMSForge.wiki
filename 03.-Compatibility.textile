@@ -1,0 +1,45 @@
+<div style="font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px;">
+    <h1 style="border-bottom: 2px solid #ccc; padding-bottom: 10px; margin-bottom: 20px; color: #333;">Compatibility and Hardware Restrictions</h1>
+
+    <p style="line-height: 1.6;">
+        Due to the low-level nature of SMS Forge, which interacts directly with the cellular hardware (**modem** or **baseband**) of the device, compatibility cannot be universally guaranteed, unlike applications that use standard Android APIs.
+    </p><br>
+
+    <h2 style="color: #0056b3; margin-top: 30px;">The Complexity of Direct Access</h2>
+
+    <p style="line-height: 1.6;">
+        The Android ecosystem is characterized by a wide variety of factors that complicate direct hardware access:
+    </p>
+    <ul style="margin-left: 20px; list-style-type: disc; line-height: 1.6;">
+        <li><strong>System-on-Chip (SoC):</strong> The internal processor architecture (e.g., Qualcomm Snapdragon, MediaTek, Exynos).</li>
+        <li><strong>Protection Systems:</strong> Security mechanisms at the hardware and software (kernel) level that can restrict access to the baseband's *device files*.</li>
+        <li><strong>Communication Interfaces:</strong> Not all devices uniformly expose the baseband access devices (<code style="background-color: #eee; padding: 2px 4px; border-radius: 3px;">/dev/*</code>).</li>
+    </ul>
+
+    <h3 style="color: #555; margin-top: 20px;">Specific Platform Compatibility:</h3>
+    <ul style="margin-left: 20px; list-style-type: square; line-height: 1.6;">
+        <li>Correct operation has been verified on various **Snapdragon** and **MediaTek SoCs**.</li>
+        <li>Testing has been performed on devices from various manufacturers (Samsung, Xiaomi, etc.).</li>
+        <li>I will continue testing and working to improve compatibility with more devices.</li>
+    </ul>
+
+
+    <h2 style="color: #0056b3; margin-top: 30px;">Baseband Restrictions and Behavior</h2>
+
+    <p style="line-height: 1.6;">
+        Even if baseband access is successful, each modem has its own *firmware* and may impose restrictions on the received AT commands:
+    </p>
+    <ol style="margin-left: 20px; line-height: 1.6;">
+        <li>**Rejection of Specific Settings:** The SMS Forge code attempts to maximize the success rate, but certain combinations of PDU settings may be directly rejected or ignored by the baseband.</li>
+        <li>**Forced Configurations:** The baseband may internally overwrite certain PDU settings. For example, a terminal's baseband could ignore the **Service Centre** specified by the user and force the one configured by default in the system or on the SIM. It is also possible for the modem to capture status reports (TP-SRR) exclusively for its own management.</li>
+    </ol><br>
+
+    <h2 style="color: #555; margin-top: 20px;">SMS Forge Commitment</h3>
+
+    <p style="line-height: 1.6;">
+        SMS Forge is focused on maximizing compatibility across a wide range of devices, eliminating the historical barrier that limited the use of this type of tool to only specific models.
+    </p>
+    <p style="line-height: 1.6;">
+        Future research will seek to further expand this compatibility range and even explore the possibility of not requiring *root* permissions on some devices.
+    </p>
+</div>
