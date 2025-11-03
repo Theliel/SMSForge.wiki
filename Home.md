@@ -56,12 +56,12 @@
             <td style="padding: 10px; border: 1px solid #ddd;">Detailed guide on selecting the correct modem device and troubleshooting compatibility issues. <strong>(Critical for first-time setup)</strong></td>
         </tr>
         <tr>
-            <td style="padding: 10px; border: 1px solid #ddd;"><strong><a href="https://github.com/Theliel/SMSForge/wiki/04.-FAQ">FAQ</a></strong></td>
-            <td style="padding: 10px; border: 1px solid #ddd;">Answers to frequently asked questions about licensing, usage, and general support.</td>
+            <td style="padding: 10px; border: 1px solid #ddd;"><strong><a href="https://github.com/Theliel/SMSForge/wiki/04.-FAQ-&-Known-Issues">FAQ & Known Issues</a></strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Answers to frequently asked questions about licensing, usage, and known issues.</td>
         </tr>
         <tr>
-            <td style="padding: 10px; border: 1px solid #ddd;"><strong><a href="https://github.com/Theliel/SMSForge/wiki/05.-Support-&-Troubleshooting">Support & Troubleshooting</a></strong></td>
-            <td style="padding: 10px; border: 1px solid #ddd;">A list of known issues (bugs), general limitations, and workarounds.</td>
+            <td style="padding: 10px; border: 1px solid #ddd;"><strong><a href="https://github.com/Theliel/SMSForge/wiki/05.-Privacy-Policy,-Data-and-Permissions">Privacy Policy, Data and Permissions</a></strong></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">Everything about privacy policy, data collection and retention, and permissions exposed</td>
         </tr>
     </tbody>
 </table>
