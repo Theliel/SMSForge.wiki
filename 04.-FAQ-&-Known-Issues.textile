@@ -1,0 +1,116 @@
+<div style="font-family: Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px; background-color: #ffffff; border-radius: 8px;">
+    <h1 style="border-bottom: 2px solid #ccc; padding-bottom: 10px; margin-bottom: 20px; color: #333;">FAQ & Known Issues</h1>
+
+    <p style="line-height: 1.6; color: #555;">
+        This section addresses the most frequent questions regarding SMS Forge's usage, legality, and requirements, as well as offering solutions for common errors related to hardware compatibility and PDU configurations.
+    </p>
+<br>
+    <h2 style="color: #0056b3; margin-top: 30px; border-bottom: 1px solid #eee; padding-bottom: 5px;">Frequently Asked Questions (FAQ)</h2>
+
+    <!-- FAQ 1 -->
+    <h3 style="color: #555; margin-top: 20px;">1. Why do I need Root permissions to use SMS Forge?</h3>
+    <p style="line-height: 1.6;">
+        <strong>Answer:</strong> Standard Android APIs for SMS transmission do not provide the necessary low-level access to construct and send fully customized <strong>PDU</strong> messages with advanced flags. To achieve granular control over cellular communication and the PDU layer, the application must bypass these APIs and interact directly with the modem hardware (<strong>baseband</strong>). Accessing the <em>device files</em> (such as <code style="background-color: #f0f0f0; padding: 2px 4px; border-radius: 3px;">/dev/smd*</code> or <code style="background-color: #f0f0f0; padding: 2px 4px; border-radius: 3px;">/dev/at*</code>) that allow sending AT commands directly to the modem requires Superuser (Root) permissions.
+    </p>
+
+    <!-- FAQ 2 -->
+    <h3 style="color: #555; margin-top: 20px;">2. Besides Root, is any Magisk module or framework required?</h3>
+    <p style="line-height: 1.6;">
+        <strong>Answer:</strong> No. SMS Forge only requires that your system's Root manager (such as Magisk or SuperSU) grants it permissions. No Magisk module, Xposed, or any other additional framework is needed for core functionality.
+    </p>
+
+    <!-- FAQ 3 -->
+    <h3 style="color: #555; margin-top: 20px;">3. Is the use of SMS Forge legal?</h3>
+    <p style="line-height: 1.6;">
+        <strong>Answer:</strong> The legality of the application depends entirely on the legislation of each country and the use the user gives it. SMS Forge is a technical tool that allows manipulation of the GSM/SMS protocol.
+    </p>
+    <ul style="margin-left: 20px; list-style-type: disc; line-height: 1.6;">
+        <li><strong>The Tool Itself:</strong> Generally, technical tools are not illegal.</li>
+        <li><strong>The Use:</strong> The user is solely and fully responsible for the lawful or unlawful use of the application. <strong>I</strong> strongly advise against any malicious, fraudulent, or illegal use of the application.</li>
+    </ul>
+
+    <!-- FAQ 4 -->
+    <h3 style="color: #555; margin-top: 20px;">4. Why is my Flash SMS (Class 0) not displayed correctly?</h3>
+    <p style="line-height: 1.6;">
+        <strong>Answer:</strong> The behavior of Flash SMS messages can vary dramatically because the decision on how to display or manage it falls to the receiving device's <em>firmware</em>, not the message itself.
+    </p>
+    <ul style="margin-left: 20px; list-style-type: disc; line-height: 1.6;">
+        <li><strong>Variable Behavior:</strong> On some devices, it appears immediately; on others, it may not appear, omit the sender, or even ask the user to save it.</li>
+        <li><strong>Reason:</strong> Manufacturer software layers and <em>frameworks</em> often manage and can <strong>modify</strong> the default behavior of the Class 0 standard, based on security or user experience policies. On iOS, for example, the message will appear directly on the screen without a sender and without the option to save it; on Android, it can usually be saved, and the sender will become visible if it is saved.</li>
+    </ul>
+
+    <!-- FAQ 5 -->
+    <h3 style="color: #555; margin-top: 20px;">5. Does the Status Report (TP-SRR) really work?</h3>
+    <p style="line-height: 1.6;">
+        <strong>Answer:</strong> It works with <strong>limitations</strong>. For the status report to function correctly, the receiving device's baseband must allow the reception of this type of message directly through AT commands.
+    </p>
+    <ul style="margin-left: 20px; list-style-type: disc; line-height: 1.6;">
+        <li><strong>Common Issue:</strong> Many modems are configured to exclusively capture and manage status reports through the operating system (Android) and do not expose them via the <em>device files</em>, which hinders their direct reception by SMS Forge.</li>
+        <li><strong>Future:</strong> Different approaches are under development to solve this almost definitively, improving delivery confirmation reliability.</li>
+    </ul>
+
+    <!-- FAQ 6 -->
+    <h3 style="color: #555; margin-top: 20px;">6. My Self-Destruct SMS do not seem to delete after being read. Why?</h3>
+    <p style="line-height: 1.6;">
+        <strong>Answer:</strong> Similar to Class 0 messages, the self-deletion function depends on how the recipient's modern <em>framework</em> handles incoming SMS.
+    </p>
+    <ul style="margin-left: 20px; list-style-type: disc; line-height: 1.6;">
+        <li><strong>Functionality Overwrite:</strong> Modern operating systems often "overwrite" some inherent PDU standard functionalities, such as SMS storage, management, and deletion. The <em>framework</em> may save the message to a database before the self-deletion flag is processed.</li>
+        <li><strong>Conclusion:</strong> Although SMS Forge correctly sends the Auto-Deleted flag, the final behavior relies on the recipient's messaging software implementation.</li>
+    </ul>
+
+    <!-- FAQ 7 -->
+    <h3 style="color: #555; margin-top: 20px;">7. Why do some "mix" configurations not work or have unexpected behavior?</h3>
+    <p style="line-height: 1.6;">
+        <strong>Answer:</strong> SMS Forge is designed to be flexible and grant maximum control, avoiding forcing default values simply because an option is activated.
+    </p>
+    <ul style="margin-left: 20px; list-style-type: disc; line-height: 1.6;">
+        <li><strong>Research and Flexibility:</strong> This allows security users and researchers to explore combinations of settings that standard applications do not permit.</li>
+        <li><strong>Consequence:</strong> The immense control over PDU settings means that certain combinations may have unexpected behavior on the receiving device or be directly rejected by its <em>firmware</em> (see Modem Compatibility section).</li>
+    </ul>
+
+    <!-- FAQ 8 -->
+    <h3 style="color: #555; margin-top: 20px;">8. Why do some options disable others?</h3>
+    <p style="line-height: 1.6;">
+        <strong>Answer:</strong> The application only disables options when they are <strong>mutually exclusive</strong> within the GSM/SMS protocol.
+    </p>
+    <ul style="margin-left: 20px; list-style-type: disc; line-height: 1.6;">
+        <li><strong>Exclusion Examples:</strong>
+            <ul style="margin-left: 20px; list-style-type: circle;">
+                <li>To send Replacement or Silent messages (Type 0), the <strong>TP-PID</strong> must be configured as <em>SME2SME</em> (Simple Text Message Protocol).</li>
+                <li>If MWI is used via the <strong>DCS</strong> method, the SMS Class nor the Auto-Deletable SMS can be used simultaneously.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <!-- FAQ 9 -->
+    <h3 style="color: #555; margin-top: 20px;">9. What features are missing or can be expected?</h3>
+    <p style="line-height: 1.6;">
+        <strong>Answer:</strong> SMS Forge originated as <strong>my</strong> personal project, and <strong>I have</strong> implemented the functionalities that interested <strong>me</strong> most as free time permitted. There are still several interesting functionalities in the pipeline. If you have a feature <em>request</em> that you think might be interesting and feasible, please open a new <em>bug report</em> with the request. <strong>I will evaluate it</strong> accordingly.
+    </p>
+<br>
+    <h2 style="color: #0056b3; margin-top: 40px; border-bottom: 1px solid #eee; padding-bottom: 5px;">Known Issues</h2>
+
+    <div style="background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 10px; margin-bottom: 20px; color: #856404;">
+        This section will be expanded as specific SoC and model issues are identified.
+    </div>
+
+    <!-- Issue 1 -->
+    <h4 style="color: #a00; margin-top: 20px;">&#9888; Error: "Failed to obtain /dev/* access"</h4>
+    <ul style="margin-left: 20px; list-style-type: square; line-height: 1.6;">
+        <li><strong>Cause:</strong> The application failed to find a compatible <em>device file</em> to communicate with the modem or was not granted the necessary Root permissions.</li>
+        <li><strong>Solution:</strong> Ensure your device is correctly rooted and that you have granted persistent Root access to SMS Forge. If the error persists, your modem likely does not expose the communication interface in a way the application can detect and access or SMS Forge cannot find it. Send a debug log to see if implementation is feasible.</li>
+    </ul>
+
+    <!-- Issue 2 -->
+    <h4 style="color: #a00; margin-top: 20px;">&#9888; The configured Service Centre (SMSC) is ignored.</h4>
+    <ul style="margin-left: 20px; list-style-type: square; line-height: 1.6;">
+        <li><strong>Cause:</strong> The device's <em>baseband</em> is internally forcing the use of the default SMSC from your SIM or system, ignoring the value specified in the PDU (see Modem Compatibility section).</li>
+    </ul>
+
+    <!-- Issue 3 -->
+    <h4 style="color: #a00; margin-top: 20px;">&#9888; MWI does not work on the receiving device.</h4>
+    <ul style="margin-left: 20px; list-style-type: square; line-height: 1.6;">
+        <li><strong>Cause:</strong> The recipient device's <em>framework</em> (or the voicemail/messaging application) may be designed to look for MWI notifications only through operator-specific system messages, or it may be misinterpreting the DCS/UDH fields of the MWI generated by SMS Forge.</li>
+    </ul>
+</div>
