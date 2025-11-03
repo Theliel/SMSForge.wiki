@@ -3,7 +3,7 @@
 
     <p style="line-height: 1.6; margin-bottom: 20px;">
         This document constitutes the End-User License Agreement (EULA) between <strong>Theliel</strong> (the "Developer") and you (the "Licensee") for the use of the <strong>SMS Forge</strong> mobile application (the "Software").
-    </p>
+    </p><br>
 
     <h2 style="color: #0056b3; margin-top: 30px;">1. Proprietary License Grant</h2>
 
@@ -20,7 +20,7 @@
         <li>Reverse engineer, decompile, or disassemble the Software.</li>
         <li>Use the Software for any unlawful, malicious, or fraudulent purpose.</li>
     </ul>
-
+<br>
     <h2 style="color: #0056b3; margin-top: 30px;">2. In-App Purchase and Full Feature Access</h2>
 
     <p style="line-height: 1.6;">
@@ -32,7 +32,7 @@
         <li>The Full Feature Unlock grants perpetual access to all currently existing and future features of the Software on the device linked to the Licensee's Google Play account.</li>
         <li><strong>Non-Refundable:</strong> As the Software's utility is immediately accessible upon unlocking, all In-App Purchases are non-refundable, except as required by the terms of the Google Play Store or applicable law.</li>
     </ul>
-
+<br>
     <h2 style="color: #0056b3; margin-top: 30px;">3. Disclaimers and Limitations of Liability</h2>
 
     <p style="line-height: 1.6;">
@@ -44,13 +44,13 @@
         <li>The Developer makes no warranty that the Software will function correctly on all devices, especially considering its reliance on low-level modem access. Compatibility issues are acknowledged in the 'Modem Compatibility' documentation.</li>
         <li><strong>User Responsibility:</strong> The Licensee acknowledges and agrees that they are solely responsible for all actions and consequences resulting from the use of the Software, particularly those involving customized PDU messages. The Developer shall not be liable for any damages, legal issues, or network interference arising from the Licensee's use.</li>
     </ul>
-
+<br>
     <h2 style="color: #0056b3; margin-top: 30px;">4. Termination</h2>
 
     <p style="line-height: 1.6;">
         This EULA is effective until terminated. The Licensee's rights under this EULA will terminate automatically without notice if the Licensee fails to comply with any of its terms. Upon termination, the Licensee must cease all use of the Software.
     </p>
-
+<br>
     <h2 style="color: #0056b3; margin-top: 30px;">5. Governing Law</h2>
 
     <p style="line-height: 1.6;">
