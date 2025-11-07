@@ -95,7 +95,7 @@
 
     <h3 style="color: #555;">Service Centre Address (SMSC)</h3>
     <p>
-        The phone number of the Message Centre responsible for routing your SMS. This is usually managed by the carrier, but SMS Forge allows you to specify a different one.
+        The phone number of the Message Centre responsible for routing your SMS. This is usually managed by the carrier, but SMS Forge allows you to specify a different one. It accepts both international prefix and national numbering formats.
     </p>
 
     <h3 style="color: #555;">Time of Validity (TP-VP)</h3>
