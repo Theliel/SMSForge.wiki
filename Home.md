@@ -27,10 +27,11 @@
 <p>SMS Forge provides unparalleled control over the SMS protocol:</p>
 <ul>
 <li><p><strong>Modem Selection:</strong> Choose the specific communication port (<code>/dev/...</code>) for AT commands.</p></li>
-<li><p><strong>Advanced Flags:</strong> Utilize flags like <strong>Silent</strong>, <strong>Auto-Delete</strong>, and <strong>Reply Path</strong>.</p></li>
 <li><p><strong>Message Type Control:</strong> Send custom message classes (Class 0 to Class 4).</p></li>
 <li><p><strong>Replace Mesage:</strong> Send custom message which can be overwritten/rewritten later.</p></li>
 <li><p><strong>MWI Support:</strong> Toggle Message Waiting Indicator messages via DCS or UDH.</p></li>
+<li><p><strong>Advanced Flags:</strong> Utilize flags like <strong>Silent</strong>, <strong>Auto-Delete</strong>, and <strong>Reply Path</strong>.</p></li>
+<li><p><strong>RAW PDU:</strong> It allows you to send virtually any type of SMS via its PDU (Hexadecimal String). Note that the PDU will be processed directly to the baseband; if it is incorrectly formatted, contains errors, or has any other issues, the behavior may be unpredictable..</p></li>
 <li><p><strong>PDU Header Configuration:</strong> Full control over Service Center Address, Validity Period, TP-PID, TP-MR, and TP-SRR.</p></li>
 </ul><br>
 
