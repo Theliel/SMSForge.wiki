@@ -89,7 +89,10 @@
             <li>Even without the Reply Address field being explicitly inserted, setting this flag is also used to indicate that the Message Centre should utilize the **same SMSC** that sent the original message to route the eventual response.</li>
         </ol>
         This flag must be enabled in the Advanced tab if you wish to use a custom Reply Address configured in the Settings menu.
-    </p><br><br>
+    </p>
+    <h3 style="color: #555;">RAW PDU</h3>
+<p>
+As explained previously in the PDU section, this contains the raw content not only of the message itself, but also all the settings, header, recipient, etc.</p><p>Although SMS Forge strives to be versatile, it is virtually impossible to accurately describe everything that can be done with SMS. RAW PDU mode allows you to send virtually any SMS you want, simply by knowing the PDU, without any restrictions.</p><p>This is essential for research, testing, learning, and more.</p><br><br>
 
     <h2 style="color: #0056b3; margin-top: 30px;">Advanced PDU Settings (Settings Tab)</h2>
 
