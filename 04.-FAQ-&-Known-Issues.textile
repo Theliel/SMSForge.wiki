@@ -88,6 +88,21 @@
     <p style="line-height: 1.6;">
         <strong>Answer:</strong> SMS Forge originated as <strong>my</strong> personal project, and <strong>I have</strong> implemented the functionalities that interested <strong>me</strong> most as free time permitted. There are still several interesting functionalities in the pipeline. If you have a feature <em>request</em> that you think might be interesting and feasible, please open a new <em>bug report</em> with the request. <strong>I will evaluate it</strong> accordingly.
     </p>
+
+    <!-- FAQ 10 -->
+    <h3 style="color: #555; margin-top: 20px;">10. Why my device's list are empty?</h3>
+    <p style="line-height: 1.6;">
+        <strong>Answer:</strong> First, make sure the app has root permissions. If no devices are listed, you can try forcing a refresh. The easiest way to do this is through the app's settings, by tapping Reset -> Devices.
+
+If nothing appears after trying this, it's very possible that the app's current logic isn't able to find any access to the modem on that device. This doesn't necessarily mean it's not working. To troubleshoot, enable app debugging in settings and send the log file. Then, restart the app and send the log file to us via email.
+    </p>
+    <!-- FAQ 11 -->
+    <h3 style="color: #555; margin-top: 20px;">11. None of the listed modems are compatible after checking</h3>
+    <p style="line-height: 1.6;">
+        <strong>Answer:</strong> The application is unable to find a modem access device; this does not mean it doesn't exist. Please note that it's impossible to check every model/manufacturer. As new patterns and access devices are detected, the application will be updated accordingly. If the application has been recently updated, check the changelog to see if compatibility has been expanded, and force a refresh of the detected devices by going to Application Settings and tapping Reset -> Devices.
+
+Alternatively, please feel free to send me the debug file from the application (after enabling the debug option and restarting the application).
+    </p>
 <br>
     <h2 style="color: #0056b3; margin-top: 40px; border-bottom: 1px solid #eee; padding-bottom: 5px;">Known Issues</h2>
 
