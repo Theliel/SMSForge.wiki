@@ -90,6 +90,43 @@
         </ol>
         This flag must be enabled in the Advanced tab if you wish to use a custom Reply Address configured in the Settings menu.
     </p>
+    <h3 style="color: #555;">MMS Notification</h3>
+    <section>
+        <h4>What is it?</h4>
+
+        <p>
+            The Multimedia Messaging Service (MMS) uses a unique two-stage process for delivery, unlike standard SMS.
+        </p>
+
+        <ol>
+            <li>
+                The multimedia content (photos, videos, long text) is first uploaded and stored on the mobile carrier's server (MMSC).
+            </li>
+            <li>
+                The server then sends the recipient a **specialized SMS** known as an MMS Notification (a type of WAP Push messange). This SMS acts as a pointer, containing the **URL** that the recipient's phone must access to download the actual message content.
+            </li>
+        </ol>
+
+        <p>
+            This special SMS effectively **emulates the carrier notification** that tells a user they have a pending MMS.
+        </p>
+    </section>
+
+    <!-- Applications and Limitations -->
+    <section>
+        <h4>Applications and Limitations</h4>
+                <ul>
+                    <li>
+                        <span>Sender Spoofing:</span> It is straightforward to manipulate the internal sender header of the notification, allowing the message to appear as if it originated from **any arbitrary phone number or text**.
+                    </li>
+                    <li>
+                        <span>Silent SMS/Presence Check:</span> By crafting the notification packet specifically, we can send a message that is received and processed by the recipient's phone (confirming the device is powered on and connected to the network) **without the phone generating any visible notification or alert** for the user.
+                    </li>
+                    <li>
+                        <span>Reduced Payload Size:</span> Because this SMS must carry significant protocol data (transaction ID, download URL, headers, etc.), the available space for custom text or visible information is heavily constrained. The usable data is **substantially less than the typical 160 characters** of a standard SMS.
+                    </li>
+                </ul>
+    </section>
     <h3 style="color: #555;">RAW PDU</h3>
 <p>
 As explained previously in the PDU section, this contains the raw content not only of the message itself, but also all the settings, header, recipient, etc.</p><p>Although SMS Forge strives to be versatile, it is virtually impossible to accurately describe everything that can be done with SMS. RAW PDU mode allows you to send virtually any SMS you want, simply by knowing the PDU, without any restrictions.</p><p>This is essential for research, testing, learning, and more.</p><br><br>
