@@ -32,6 +32,8 @@
     <ol style="margin-left: 20px; line-height: 1.6;">
         <li>**Rejection of Specific Settings:** The SMS Forge code attempts to maximize the success rate, but certain combinations of PDU settings may be directly rejected or ignored by the baseband.</li>
         <li>**Forced Configurations:** The baseband may internally overwrite certain PDU settings. For example, a terminal's baseband could ignore the **Service Centre** specified by the user and force the one configured by default in the system or on the SIM. It is also possible for the modem to capture status reports (TP-SRR) exclusively for its own management.</li>
+        <li>**Compatible modem don't seem to work:** In some cases, even after successfully verifying the selected device, it may be impossible to send the SMS (error). This can happen mainly if a valid device has been selected, but there is no working SIM card on it, either because it is not inserted, unlocked, etc. It can also occur with MultiSIM devices, where the selected device may be referring to a different SIM slot, and you can usually select another working one.
+
     </ol><br>
 
     <h2 style="color: #555; margin-top: 20px;">SMS Forge Commitment</h3>
