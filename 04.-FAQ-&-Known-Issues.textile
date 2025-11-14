@@ -135,4 +135,12 @@ Alternatively, please feel free to send me the debug file from the application (
         <li><strong>Cause:</strong> Some devices can only handle a single MMS notification message, and until the content is fully downloaded, the next one won't be processed. This is a problem because even if we can send the notification, and even if we specify the URL of the resource to download, it won't work! Accessing MMS content generally requires our mobile operator's network, which connects to specific operator servers to access the content. This, in turn, means that the recipient of our notification can't actually access the intended content, receives an error, and maybe don't process any further MMS messages.</li>
         <li>This means that if we send an MMS notification SMS to any destination the first time, it will work perfectly, but if we send a second one and they haven't deleted the first, they might not receive it in their message inbox.</li>
     </ul>
+
+    <!-- Issue 3 -->
+    <h4 style="color: #a00; margin-top: 20px;">&#9888;WAP Push (SL/SI) SMS are largely ignored or blocked by modern smartphones.</h4>
+    <ul style="margin-left: 20px; list-style-type: square; line-height: 1.6;">
+    <li><strong>Cause:</strong> Modern mobile operating systems (like Android and iOS) treat WAP Push messages with high suspicion. Historically, these messages allowed **automatic loading of URLs or data**, posing a significant **security risk** (e.g., drive-by downloads or phishing). To mitigate this, most modern devices now **silently process, convert into passive text notifications, or completely ignore** them.</li>
+        <li><strong>Modern Device Behavior:</strong> While some Android devices may still process the WAP Push content to generate a simple notification, they **strictly prevent automatic URL launching**. The user must manually click a link within the notification to navigate, which defeats the historical purpose of the "push" mechanism.</li>
+        <li><strong>iOS Specific Limitation:</strong> Apple's platform applies the most stringent filtering. **iOS devices typically discard WAP Push SMS messages outright** at the device level, considering them an obsolete or insecure feature. As a result, WAP Push messages sent to an iPhone will almost never result in a visible notification or action on the recipient's device.</li>
+    </ul>
 </div>
